@@ -1,0 +1,26 @@
+# Everything needed to run Lamplighter: docker compose up --build
+services:
+  app:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://lamplighter:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD first}@db:5432/lamplighter
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      INSECURE_COOKIES: ${INSECURE_COOKIES:-}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lamplighter
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD first}
+      POSTGRES_DB: lamplighter
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lamplighter"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  db:

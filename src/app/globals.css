@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", sans-serif;
+  --color-air: #e8ecef;
+  --color-card: #f8f9fa;
+  --color-ink: #1d2338;
+  --color-soft: #586079;
+  --color-line: #d9dee4;
+  --color-dusk: #2a2d58;
+  --color-night: #1f2145;
+  --color-plum: #4b4f96;
+  --color-glow: #ffd98a;
+  --color-lit: #14664f;
+  --color-slow: #7f4a00;
+  --color-dark: #a32a1e;
+  --radius-card: 1.75rem;
+}
+
+@layer base {
+  html { color-scheme: light; background: var(--color-air); }
+  body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.02em; text-wrap: balance; }
+  button, summary, label, select { cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.55; }
+  :focus-visible { outline: 2px solid var(--color-plum); outline-offset: 3px; }
+  .on-dusk :focus-visible, .on-dusk:focus-visible { outline-color: var(--color-glow); }
+}
+
+@layer components {
+  .card { border-radius: var(--radius-card); background: var(--color-card); padding: 1.5rem; }
+  .figure { font-family: var(--font-display); font-weight: 250; letter-spacing: -0.03em; line-height: 0.95; }
+  .pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+  .pill-ink { background: var(--color-ink); color: white; }
+  .pill-ink:hover:not(:disabled) { background: var(--color-plum); }
+  .pill-air { background: white; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .pill-air:hover:not(:disabled) { background: var(--color-air); }
+  .pill-glow { background: var(--color-glow); color: var(--color-night); }
+  .pill-glow:hover:not(:disabled) { background: #ffe7b5; }
+  .pill-ghost { background: rgb(255 255 255 / 0.12); color: white; }
+  .pill-ghost:hover:not(:disabled) { background: rgb(255 255 255 / 0.22); }
+  .field { width: 100%; min-height: 2.75rem; border-radius: 0.9rem; background: white; padding: 0.55rem 0.9rem; box-shadow: inset 0 0 0 1px #8d95a5; }
+  .field:read-only:not(select) { background: var(--color-air); }
+  .sky { background: radial-gradient(120% 90% at 78% 108%, #f6bf8f 0%, #d58f93 24%, rgb(141 118 172 / 0.85) 46%, transparent 72%), linear-gradient(178deg, #23264f 0%, #3a3f7c 48%, #7d74ae 100%); color: white; }
+  .street { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.35) transparent; }
+}
+
+/* Six dusks, one per site, chosen by its owner. */
+.hue-0 { --a: #f9d8a8; --b: #eeb0a0; }
+.hue-1 { --a: #cfd6f4; --b: #a7a6df; }
+.hue-2 { --a: #c4e6dc; --b: #93c3cc; }
+.hue-3 { --a: #f3cbd2; --b: #cda3cc; }
+.hue-4 { --a: #c8e0f2; --b: #9db4e2; }
+.hue-5 { --a: #e6e3b6; --b: #b9cc9d; }
+.hue { background: linear-gradient(140deg, var(--a), var(--b)); }
+
+@keyframes breathe { 50% { opacity: 0.78; transform: scale(0.96); } }
+@keyframes gutter { 0%, 100% { opacity: 0.25; } 8% { opacity: 0.9; } 12% { opacity: 0.2; } 40% { opacity: 0.6; } 46% { opacity: 0.1; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
+.breathe { animation: breathe 6s ease-in-out infinite; transform-origin: 80px 80px; }
+.gutter { animation: gutter 2.4s linear infinite; }
+.arrive { animation: arrive 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .breathe, .gutter, .arrive { animation: none; } }
